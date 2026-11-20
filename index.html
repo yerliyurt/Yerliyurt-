@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -194,32 +193,65 @@ textarea{min-height:85px;resize:vertical}
  padding:28px;
  text-align:center;
 }
-.login-card img{max-width:230px;width:100%;max-height:110px;object-fit:contain}
+.login-card img{
+ max-width:230px;
+ width:100%;
+ max-height:110px;
+ object-fit:contain;
+}
 .login-card h2{color:var(--navy)}
 .login-card label{text-align:left}
 #app{display:none}
-.photo-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
-.photo-box{position:relative;width:95px}
+.photo-list{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-top:12px;
+}
+.photo-box{
+ position:relative;
+ width:95px;
+}
 .photo-box img{
- width:95px;height:95px;
- object-fit:cover;border-radius:9px;
+ width:95px;
+ height:95px;
+ object-fit:cover;
+ border-radius:9px;
  border:1px solid var(--border);
 }
 .photo-box button{
- position:absolute;right:-5px;top:-5px;
+ position:absolute;
+ right:-5px;
+ top:-5px;
  border-radius:50%;
- background:#c92d36;color:white;
+ background:#c92d36;
+ color:white;
  padding:3px 8px;
 }
-.notice{background:#fff8e8;padding:13px;border-radius:10px;font-size:13px}
+.notice{
+ background:#fff8e8;
+ padding:13px;
+ border-radius:10px;
+ font-size:13px;
+}
 .stock-summary{
  display:grid;
  grid-template-columns:repeat(2,1fr);
  gap:12px;
 }
-.stock-box{background:#f1f6fb;padding:16px;border-radius:12px}
-.stock-box strong{display:block;font-size:25px;color:var(--navy)}
-#criticalSection{scroll-margin-top:90px}
+.stock-box{
+ background:#f1f6fb;
+ padding:16px;
+ border-radius:12px;
+}
+.stock-box strong{
+ display:block;
+ font-size:25px;
+ color:var(--navy);
+}
+#criticalSection{
+ scroll-margin-top:90px;
+}
 .maintenance-item{
  display:flex;
  align-items:center;
@@ -237,10 +269,16 @@ textarea{min-height:85px;resize:vertical}
 .maintenance-item input[type=number]{
  width:85px;
 }
-.maintenance-item .part-info{flex:1}
+.maintenance-item .part-info{
+ flex:1;
+}
 @media(max-width:700px){
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .grid-two{grid-template-columns:1fr}
+ .stats{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+ .grid-two{
+  grid-template-columns:1fr;
+ }
  .brand h1{font-size:19px}
  .brand img{width:55px}
  .stat{min-height:120px;padding:14px}
@@ -251,26 +289,56 @@ textarea{min-height:85px;resize:vertical}
 </head>
 <body>
 
+<!-- GİRİŞ EKRANI -->
 <div id="loginScreen">
  <div class="login-card">
-  <img src="./yerliyurt-logo.png" alt="Yerliyurt Marin" onerror="this.style.display='none'">
+  <img
+   src="./yerliyurt-logo.png"
+   alt="Yerliyurt Marin"
+   onerror="this.style.display='none'">
+
   <h2>YERLİYURT MARİN</h2>
-  <p class="muted">Servis, Sipariş ve Stok Yönetimi</p>
+  <p class="muted">
+   Servis, Sipariş ve Stok Yönetimi
+  </p>
+
   <form id="loginForm">
    <label>E-posta</label>
-   <input id="loginEmail" type="email" required autocomplete="username">
+   <input
+    id="loginEmail"
+    type="email"
+    required
+    autocomplete="username">
+
    <label>Şifre</label>
-   <input id="loginPassword" type="password" required autocomplete="current-password">
-   <button id="loginButton" class="primary full" type="submit">Giriş Yap</button>
+   <input
+    id="loginPassword"
+    type="password"
+    required
+    autocomplete="current-password">
+
+   <button
+    id="loginButton"
+    class="primary full"
+    type="submit">
+    Giriş Yap
+   </button>
   </form>
+
   <p id="loginMessage" class="muted"></p>
  </div>
 </div>
 
+<!-- UYGULAMA -->
 <div id="app">
+
 <header>
  <div class="brand">
-  <img src="./yerliyurt-logo.png" alt="Yerliyurt Marin" onerror="this.style.display='none'">
+  <img
+   src="./yerliyurt-logo.png"
+   alt="Yerliyurt Marin"
+   onerror="this.style.display='none'">
+
   <div>
    <h1>YERLİYURT MARİN</h1>
    <p>SERVİS & SİPARİŞ YÖNETİM SİSTEMİ</p>
@@ -283,28 +351,72 @@ textarea{min-height:85px;resize:vertical}
   <div id="userEmail"></div>
   <div id="connectionStatus">Bağlanıyor...</div>
  </div>
+
  <div class="actions" style="margin:0">
-  <button onclick="refreshData()">Yenile</button>
-  <button onclick="logout()">Çıkış</button>
+  <button onclick="refreshData()">
+   Yenile
+  </button>
+  <button onclick="logout()">
+   Çıkış
+  </button>
  </div>
 </div>
 
+<!-- MENÜLER -->
 <nav>
- <button class="active" data-tab="home" onclick="show('home')">Ana Sayfa</button>
- <button data-tab="service" onclick="show('service')">Yeni Servis</button>
- <button data-tab="history" onclick="show('history')">Geçmiş Servisler</button>
- <button data-tab="order" onclick="show('order')">Sipariş Formları</button>
- <button data-tab="maintenance" onclick="show('maintenance')">Motor Bakımı</button>
- <button data-tab="parts" onclick="show('parts')">Motor Bakım Parçaları</button>
- <button data-tab="reminders" onclick="show('reminders')">Hatırlatmalar</button>
- <button data-tab="backup" onclick="show('backup')">Yedekleme</button>
+ <button class="active"
+  data-tab="home"
+  onclick="show('home')">
+  Ana Sayfa
+ </button>
+
+ <button data-tab="service"
+  onclick="show('service')">
+  Yeni Servis
+ </button>
+
+ <button data-tab="history"
+  onclick="show('history')">
+  Geçmiş Servisler
+ </button>
+
+ <button data-tab="order"
+  onclick="show('order')">
+  Sipariş Formları
+ </button>
+
+ <button data-tab="maintenance"
+  onclick="show('maintenance')">
+  Motor Bakımı
+ </button>
+
+ <button data-tab="parts"
+  onclick="show('parts')">
+  Motor Bakım Parçaları
+ </button>
+
+ <button data-tab="reminders"
+  onclick="show('reminders')">
+  Hatırlatmalar
+ </button>
+
+ <button data-tab="backup"
+  onclick="show('backup')">
+  Yedekleme
+ </button>
 </nav>
-<main><!-- ANA SAYFA -->
-<section id="home" class="active">
+
+<main>
+
+<!-- ANA SAYFA -->
+<section id="home">
  <h2 class="page-title">Genel Bakış</h2>
- <p class="subtitle">Yerliyurt Marin işletme yönetim paneli</p>
+ <p class="subtitle">
+  Yerliyurt Marin işletme yönetim paneli
+ </p>
 
  <div class="stats">
+
   <button class="stat" onclick="show('history')">
    <span class="symbol">🔧</span>
    <strong id="serviceCount">0</strong>
@@ -340,19 +452,23 @@ textarea{min-height:85px;resize:vertical}
    <span class="arrow">→</span>
   </button>
 
-  <button class="stat critical" onclick="openCriticalStock()">
+  <button class="stat critical"
+   onclick="openCriticalStock()">
    <span class="symbol">⚠️</span>
    <strong id="homeCriticalStock">0</strong>
    <span class="name">Kritik Stok</span>
    <span class="arrow">→</span>
   </button>
+
  </div>
 
  <div class="grid-two">
+
   <div class="card">
    <h2>⚠️ Kritik Stoktaki Parçalar</h2>
    <div id="homeCriticalList"></div>
-   <button class="secondary full" onclick="openCriticalStock()">
+   <button class="secondary full"
+    onclick="openCriticalStock()">
     Tüm Kritik Stokları Gör
    </button>
   </div>
@@ -360,35 +476,50 @@ textarea{min-height:85px;resize:vertical}
   <div class="card">
    <h2>🔔 Yaklaşan Hatırlatmalar</h2>
    <div id="homeReminders"></div>
-   <button class="secondary full" onclick="show('reminders')">
+   <button class="secondary full"
+    onclick="show('reminders')">
     Tüm Hatırlatmalar
    </button>
   </div>
+
  </div>
 
  <div class="card">
   <h2>Hızlı İşlemler</h2>
+
   <div class="actions">
-   <button class="primary" onclick="show('service')">
+   <button class="primary"
+    onclick="show('service')">
     + Yeni Servis
    </button>
-   <button class="secondary" onclick="show('order')">
+
+   <button class="secondary"
+    onclick="show('order')">
     + Yeni Sipariş
    </button>
-   <button class="secondary" onclick="show('maintenance')">
+
+   <button class="secondary"
+    onclick="show('maintenance')">
     + Motor Bakımı
    </button>
-   <button class="secondary" onclick="show('parts')">
+
+   <button class="secondary"
+    onclick="show('parts')">
     + Motor Parçası
    </button>
   </div>
  </div>
+
 </section>
 
 <!-- YENİ SERVİS -->
 <section id="service">
- <h2 class="page-title" id="serviceTitle">Yeni Servis Kaydı</h2>
- <p class="subtitle">Müşteri ve motor servis bilgileri</p>
+ <h2 class="page-title" id="serviceTitle">
+  Yeni Servis Kaydı
+ </h2>
+ <p class="subtitle">
+  Müşteri ve motor servis bilgileri
+ </p>
 
  <div class="card">
   <form id="serviceForm">
@@ -397,16 +528,20 @@ textarea{min-height:85px;resize:vertical}
    <div class="grid-two">
     <div>
      <label>Tarih</label>
-     <input id="serviceDate" type="date" required>
+     <input id="serviceDate"
+      type="date" required>
     </div>
+
     <div>
      <label>Ad Soyad</label>
      <input id="serviceName" required>
     </div>
+
     <div>
      <label>Telefon</label>
      <input id="servicePhone" type="tel">
     </div>
+
     <div>
      <label>Model</label>
      <input id="serviceModel" required>
@@ -432,6 +567,7 @@ textarea{min-height:85px;resize:vertical}
       <option>Teslim Edildi</option>
      </select>
     </div>
+
     <div>
      <label>Hatırlatma Tarihi</label>
      <input id="serviceReminder" type="date">
@@ -439,13 +575,19 @@ textarea{min-height:85px;resize:vertical}
    </div>
 
    <label>Fotoğraflar</label>
-   <input id="servicePhotos" type="file" accept="image/*" multiple>
-   <div id="servicePhotoPreview" class="photo-list"></div>
+   <input id="servicePhotos"
+    type="file" accept="image/*" multiple>
 
-   <button class="primary full" type="submit">
+   <div id="servicePhotoPreview"
+    class="photo-list"></div>
+
+   <button class="primary full"
+    type="submit">
     Servis Kaydını Kaydet
    </button>
-   <button class="secondary full" type="button" onclick="resetService()">
+
+   <button class="secondary full"
+    type="button" onclick="resetService()">
     Formu Temizle
    </button>
   </form>
@@ -455,20 +597,28 @@ textarea{min-height:85px;resize:vertical}
 <!-- GEÇMİŞ SERVİSLER -->
 <section id="history">
  <h2 class="page-title">Geçmiş Servisler</h2>
- <p class="subtitle">Müşteri kayıtlarını görüntüle ve düzenle</p>
+ <p class="subtitle">
+  Müşteri kayıtlarını görüntüle ve düzenle
+ </p>
 
  <div class="card">
-  <input id="serviceSearch" class="search"
+  <input id="serviceSearch"
+   class="search"
    placeholder="Müşteri, telefon, model veya seri no ara..."
    oninput="renderServices()">
+
   <div id="serviceList"></div>
  </div>
 </section>
 
 <!-- SİPARİŞ FORMLARI -->
 <section id="order">
- <h2 class="page-title" id="orderTitle">Sipariş Formları</h2>
- <p class="subtitle">Yeni sipariş oluştur ve kayıtları takip et</p>
+ <h2 class="page-title" id="orderTitle">
+  Sipariş Formları
+ </h2>
+ <p class="subtitle">
+  Yeni sipariş oluştur ve kayıtları takip et
+ </p>
 
  <div class="card">
   <form id="orderForm">
@@ -477,16 +627,20 @@ textarea{min-height:85px;resize:vertical}
    <div class="grid-two">
     <div>
      <label>Tarih</label>
-     <input id="orderDate" type="date" required>
+     <input id="orderDate"
+      type="date" required>
     </div>
+
     <div>
      <label>Ad Soyad</label>
      <input id="orderName" required>
     </div>
+
     <div>
      <label>Telefon</label>
      <input id="orderPhone" type="tel">
     </div>
+
     <div>
      <label>Model</label>
      <input id="orderModel" required>
@@ -506,6 +660,7 @@ textarea{min-height:85px;resize:vertical}
       <option>Teslim Edildi</option>
      </select>
     </div>
+
     <div>
      <label>Hatırlatma</label>
      <input id="orderReminder" type="date">
@@ -513,13 +668,19 @@ textarea{min-height:85px;resize:vertical}
    </div>
 
    <label>Fotoğraflar</label>
-   <input id="orderPhotos" type="file" accept="image/*" multiple>
-   <div id="orderPhotoPreview" class="photo-list"></div>
+   <input id="orderPhotos"
+    type="file" accept="image/*" multiple>
 
-   <button class="primary full" type="submit">
+   <div id="orderPhotoPreview"
+    class="photo-list"></div>
+
+   <button class="primary full"
+    type="submit">
     Siparişi Kaydet
    </button>
-   <button class="secondary full" type="button" onclick="resetOrder()">
+
+   <button class="secondary full"
+    type="button" onclick="resetOrder()">
     Formu Temizle
    </button>
   </form>
@@ -527,9 +688,12 @@ textarea{min-height:85px;resize:vertical}
 
  <div class="card">
   <h2>Kayıtlı Siparişler</h2>
-  <input id="orderSearch" class="search"
+
+  <input id="orderSearch"
+   class="search"
    placeholder="Sipariş ara..."
    oninput="renderOrders()">
+
   <div id="orderList"></div>
  </div>
 </section>
@@ -548,16 +712,20 @@ textarea{min-height:85px;resize:vertical}
    <div class="grid-two">
     <div>
      <label>Bakım Tarihi</label>
-     <input id="maintenanceDate" type="date" required>
+     <input id="maintenanceDate"
+      type="date" required>
     </div>
+
     <div>
      <label>Müşteri Adı Soyadı</label>
      <input id="maintenanceName" required>
     </div>
+
     <div>
      <label>Telefon</label>
      <input id="maintenancePhone" type="tel">
     </div>
+
     <div>
      <label>Motor Modeli</label>
      <input id="maintenanceModel" required>
@@ -567,7 +735,10 @@ textarea{min-height:85px;resize:vertical}
    <label>Motor Seri Numarası</label>
    <input id="maintenanceSerial" required>
 
-   <h2 style="margin-top:25px">Kullanılan Bakım Parçaları</h2>
+   <h2 style="margin-top:25px">
+    Kullanılan Bakım Parçaları
+   </h2>
+
    <p class="muted">
     Kullanılan parçaları işaretleyin ve miktarlarını girin.
     Bakım kaydedildiğinde stoktan otomatik düşülecektir.
@@ -577,18 +748,23 @@ textarea{min-height:85px;resize:vertical}
 
    <label>Bakım Notları</label>
    <textarea id="maintenanceNotes"
-    placeholder="Yapılan bakım işlemleri, kontroller ve açıklamalar..."></textarea>
+    placeholder="Yapılan bakım işlemleri, kontroller ve açıklamalar...">
+   </textarea>
 
    <label>Bakım Fotoğrafları</label>
-   <input id="maintenancePhotos" type="file"
-    accept="image/*" multiple>
-   <div id="maintenancePhotoPreview" class="photo-list"></div>
+   <input id="maintenancePhotos"
+    type="file" accept="image/*" multiple>
 
-   <button id="maintenanceSaveButton" class="primary full" type="submit">
+   <div id="maintenancePhotoPreview"
+    class="photo-list"></div>
+
+   <button id="maintenanceSaveButton"
+    class="primary full" type="submit">
     Bakımı Kaydet ve Stoktan Düş
    </button>
 
-   <button class="secondary full" type="button"
+   <button class="secondary full"
+    type="button"
     onclick="resetMaintenance()">
     Formu Temizle
    </button>
@@ -597,12 +773,17 @@ textarea{min-height:85px;resize:vertical}
 
  <div class="card">
   <h2>Geçmiş Motor Bakımları</h2>
-  <input id="maintenanceSearch" class="search"
+
+  <input id="maintenanceSearch"
+   class="search"
    placeholder="Müşteri, motor modeli veya seri numarası ara..."
    oninput="renderMaintenances()">
+
   <div id="maintenanceHistory"></div>
  </div>
-</section><!-- MOTOR BAKIM PARÇALARI -->
+</section>
+
+<!-- MOTOR BAKIM PARÇALARI -->
 <section id="parts">
  <h2 class="page-title">Motor Bakım Parçaları</h2>
  <p class="subtitle">
@@ -647,8 +828,8 @@ textarea{min-height:85px;resize:vertical}
     Parçayı Kaydet
    </button>
 
-   <button class="secondary full" type="button"
-    onclick="resetPart()">
+   <button class="secondary full"
+    type="button" onclick="resetPart()">
     Formu Temizle
    </button>
   </form>
@@ -680,9 +861,11 @@ textarea{min-height:85px;resize:vertical}
  <!-- KRİTİK STOK -->
  <div class="card" id="criticalSection">
   <h2>⚠️ Kritik Stok Listesi</h2>
+
   <p class="muted">
    Minimum stok miktarına ulaşan veya altına düşen parçalar.
   </p>
+
   <div id="criticalPartsList"></div>
  </div>
 
@@ -690,7 +873,8 @@ textarea{min-height:85px;resize:vertical}
  <div class="card">
   <h2>Kayıtlı Motor Bakım Parçaları</h2>
 
-  <input id="partSearch" class="search"
+  <input id="partSearch"
+   class="search"
    placeholder="Parça kodu veya adı ara..."
    oninput="renderParts()">
 
@@ -700,6 +884,7 @@ textarea{min-height:85px;resize:vertical}
  <!-- STOK HAREKETLERİ -->
  <div class="card">
   <h2>Stok Hareketleri</h2>
+
   <p class="muted">
    Manuel stok girişleri, çıkışları ve motor bakımında
    kullanılan parçaların hareketleri.
@@ -760,6 +945,8 @@ textarea{min-height:85px;resize:vertical}
 
 </main>
 </div>
+
+<!-- JAVASCRIPT BAŞLANGICI -->
 <script>
 "use strict";
 
@@ -901,23 +1088,36 @@ function openCriticalStock() {
   });
  });
 }
-
-/* KULLANICI GİRİŞİ */
+ 
+/* ==========================================
+   KULLANICI GİRİŞİ
+========================================== */
 
 $("loginForm").addEventListener(
  "submit",
  async e => {
   e.preventDefault();
 
-  $("loginButton").disabled = true;
-  $("loginMessage").textContent =
-   "Giriş yapılıyor...";
+  const loginButton = $("loginButton");
+  const loginMessage = $("loginMessage");
+
+  loginButton.disabled = true;
+  loginMessage.textContent = "Giriş yapılıyor...";
 
   try {
+   const email = $("loginEmail").value.trim();
+   const password = $("loginPassword").value;
+
+   if (!email || !password) {
+    throw new Error(
+     "E-posta ve şifre alanlarını doldurun."
+    );
+   }
+
    const { data, error } =
     await client.auth.signInWithPassword({
-     email: $("loginEmail").value.trim(),
-     password: $("loginPassword").value
+     email,
+     password
     });
 
    if (error) throw error;
@@ -931,16 +1131,18 @@ $("loginForm").addEventListener(
    await enterApp(data.user);
 
   } catch (error) {
-   $("loginMessage").textContent =
+   loginMessage.textContent =
     "Hata: " + errorText(error);
 
   } finally {
-   $("loginButton").disabled = false;
+   loginButton.disabled = false;
   }
  }
 );
 
-/* UYGULAMAYA GİRİŞ */
+/* ==========================================
+   UYGULAMAYA GİRİŞ
+========================================== */
 
 async function enterApp(user) {
  currentUser = user;
@@ -959,34 +1161,49 @@ async function enterApp(user) {
  await refreshData();
 }
 
-/* ÇIKIŞ YAP */
+/* ==========================================
+   ÇIKIŞ YAP
+========================================== */
 
 async function logout() {
- await client.auth.signOut();
+ try {
+  const { error } =
+   await client.auth.signOut();
 
- currentUser = null;
+  if (error) throw error;
 
- db = {
-  services: [],
-  orders: [],
-  parts: [],
-  maintenances: []
- };
+  currentUser = null;
 
- stockMovements = [];
- photoUrls.clear();
+  db = {
+   services: [],
+   orders: [],
+   parts: [],
+   maintenances: []
+  };
 
- clearPhotoCache("service");
- clearPhotoCache("order");
- clearPhotoCache("maintenance");
+  stockMovements = [];
+  photoUrls.clear();
 
- $("app").style.display = "none";
- $("loginScreen").style.display = "flex";
+  clearPhotoCache("service");
+  clearPhotoCache("order");
+  clearPhotoCache("maintenance");
 
- $("loginMessage").textContent = "";
+  $("app").style.display = "none";
+  $("loginScreen").style.display = "flex";
+
+  $("loginMessage").textContent = "";
+
+ } catch (error) {
+  alert(
+   "Çıkış yapılamadı: " +
+   errorText(error)
+  );
+ }
 }
 
-/* VERİTABANI OKUMA */
+/* ==========================================
+   VERİTABANI OKUMA
+========================================== */
 
 async function readTable(table) {
  const all = [];
@@ -1020,7 +1237,9 @@ async function readTable(table) {
  return all;
 }
 
-/* TÜM VERİLERİ YENİLE */
+/* ==========================================
+   TÜM VERİLERİ YENİLE
+========================================== */
 
 async function refreshData() {
  if (!currentUser || refreshBusy) return;
@@ -1073,7 +1292,9 @@ async function refreshData() {
  }
 }
 
-/* KAYIT KAYDETME */
+/* ==========================================
+   KAYIT KAYDETME
+========================================== */
 
 async function saveRecord(table, item) {
  const { error } =
@@ -1085,7 +1306,9 @@ async function saveRecord(table, item) {
  if (error) throw error;
 }
 
-/* KAYIT SİLME */
+/* ==========================================
+   KAYIT SİLME
+========================================== */
 
 async function removeRecord(table, id) {
  const { error } =
@@ -1096,7 +1319,9 @@ async function removeRecord(table, id) {
  if (error) throw error;
 }
 
-/* FORM TEMİZLEME */
+/* ==========================================
+   FORM TEMİZLEME
+========================================== */
 
 function resetService() {
  $("serviceForm").reset();
@@ -1139,7 +1364,9 @@ function resetMaintenance() {
  renderMaintenanceParts();
 }
 
-/* FOTOĞRAF ÖNBELLEĞİ */
+/* ==========================================
+   FOTOĞRAF ÖNBELLEĞİ
+========================================== */
 
 function clearPhotoCache(type) {
  for (const item of photoCache[type]) {
@@ -1153,7 +1380,9 @@ function clearPhotoCache(type) {
  renderPhotoPreview(type);
 }
 
-/* FOTOĞRAF BOYUTLANDIRMA */
+/* ==========================================
+   FOTOĞRAF BOYUTLANDIRMA
+========================================== */
 
 function resizePhoto(file) {
  return new Promise((resolve, reject) => {
@@ -1223,7 +1452,9 @@ function resizePhoto(file) {
  });
 }
 
-/* FOTOĞRAF EKLEME */
+/* ==========================================
+   FOTOĞRAF EKLEME
+========================================== */
 
 async function addPhotos(type, files) {
  try {
@@ -1260,7 +1491,9 @@ async function addPhotos(type, files) {
  }
 }
 
-/* FOTOĞRAF SEÇME ALANLARI */
+/* ==========================================
+   FOTOĞRAF SEÇME ALANLARI
+========================================== */
 
 [
  "service",
@@ -1280,7 +1513,9 @@ async function addPhotos(type, files) {
  );
 });
 
-/* FOTOĞRAF URL */
+/* ==========================================
+   FOTOĞRAF URL
+========================================== */
 
 async function getPhotoUrl(path) {
  if (!path) return "";
@@ -1311,7 +1546,9 @@ async function getPhotoUrl(path) {
  return data.signedUrl;
 }
 
-/* FOTOĞRAF ÖNİZLEME */
+/* ==========================================
+   FOTOĞRAF ÖNİZLEME
+========================================== */
 
 async function renderPhotoPreview(type) {
  const container =
@@ -1371,7 +1608,9 @@ async function renderPhotoPreview(type) {
  }
 }
 
-/* FOTOĞRAFLARI SUPABASE'E YÜKLE */
+/* ==========================================
+   FOTOĞRAFLARI SUPABASE'E YÜKLE
+========================================== */
 
 async function uploadPhotos(type, id) {
  const paths = [];
@@ -1405,7 +1644,9 @@ async function uploadPhotos(type, id) {
 
  return paths;
 }
-/* SERVİS VE SİPARİŞ KAYDI */
+ /* ==========================================
+   SERVİS VE SİPARİŞ KAYDI
+========================================== */
 
 function collect(type) {
  const item = {
@@ -1429,6 +1670,8 @@ function collect(type) {
 
  return item;
 }
+
+/* SERVİS VE SİPARİŞ KAYDET */
 
 async function submitRecord(type) {
  if (busy) return;
@@ -1478,6 +1721,8 @@ async function submitRecord(type) {
  }
 }
 
+/* SERVİS FORMU */
+
 $("serviceForm").addEventListener(
  "submit",
  async e => {
@@ -1485,6 +1730,8 @@ $("serviceForm").addEventListener(
   await submitRecord("service");
  }
 );
+
+/* SİPARİŞ FORMU */
 
 $("orderForm").addEventListener(
  "submit",
@@ -1494,7 +1741,9 @@ $("orderForm").addEventListener(
  }
 );
 
-/* MOTOR BAKIM PARÇASI KAYDI */
+/* ==========================================
+   MOTOR BAKIM PARÇASI KAYDI
+========================================== */
 
 $("partForm").addEventListener(
  "submit",
@@ -1576,7 +1825,9 @@ $("partForm").addEventListener(
  }
 );
 
-/* MANUEL STOK GİRİŞ / ÇIKIŞ */
+/* ==========================================
+   MANUEL STOK GİRİŞ / ÇIKIŞ
+========================================== */
 
 async function stockAction(id, kind) {
  if (busy) return;
@@ -1660,7 +1911,9 @@ async function stockAction(id, kind) {
  }
 }
 
-/* MOTOR BAKIM PARÇALARINI LİSTELE */
+/* ==========================================
+   MOTOR BAKIM PARÇALARINI LİSTELE
+========================================== */
 
 function renderMaintenanceParts() {
  const container =
@@ -1679,7 +1932,6 @@ function renderMaintenanceParts() {
   return;
  }
 
- // Yenileme sırasında seçimleri koru.
  const previous = new Map();
 
  container.querySelectorAll(
@@ -1741,7 +1993,9 @@ function renderMaintenanceParts() {
  ).join("");
 }
 
-/* SEÇİLEN BAKIM PARÇALARINI TOPLA */
+/* ==========================================
+   SEÇİLEN BAKIM PARÇALARINI TOPLA
+========================================== */
 
 function getSelectedMaintenanceParts() {
  const selected = [];
@@ -1795,7 +2049,9 @@ function getSelectedMaintenanceParts() {
  return selected;
 }
 
-/* MOTOR BAKIMI KAYDET */
+/* ==========================================
+   MOTOR BAKIMI KAYDET
+========================================== */
 
 $("maintenanceForm").addEventListener(
  "submit",
@@ -1869,16 +2125,12 @@ $("maintenanceForm").addEventListener(
   saveButton.disabled = true;
 
   try {
-   // Fotoğrafları önce yükle.
    maintenance.photos =
     await uploadPhotos(
      "maintenance",
      maintenance.id
     );
 
-   // Bakım kaydı ve stok çıkışları
-   // Supabase tarafında tek işlem olarak
-   // gerçekleştirilmelidir.
    const { error } = await client.rpc(
     "marin_save_maintenance",
     {
@@ -1909,7 +2161,7 @@ $("maintenanceForm").addEventListener(
   }
  }
 );
-/* SERVİS VE SİPARİŞ KARTLARI */
+ /* SERVİS VE SİPARİŞ KARTLARI */
 
 function recordHTML(x, type) {
  return `
@@ -2209,8 +2461,7 @@ function renderCriticalStock() {
  $("homeCriticalStock").textContent = critical.length;
  $("criticalStock").textContent = critical.length;
 }
-
-/* MOTOR PARÇALARI LİSTESİ */
+ /* MOTOR PARÇALARI LİSTESİ */
 
 function renderParts() {
  const q = $("partSearch").value
@@ -2486,1738 +2737,7 @@ document.addEventListener("click", async e => {
   await stockAction(id, "Çıkış");
  }
 });
-/* SERVİS VE SİPARİŞ KARTLARI */
-
-function recordHTML(x, type) {
- return `
- <div class="record">
-  <h3>${safe(x.name)}</h3>
-  <p><b>Tarih:</b> ${safe(x.date)}</p>
-  <p><b>Telefon:</b> ${safe(x.phone || "-")}</p>
-  <p><b>Model:</b> ${safe(x.model)}</p>
-
-  ${type === "service" ? `
-   <p><b>Seri No:</b>
-    ${safe(x.serial_number || "-")}</p>
-   <p><b>Arıza:</b>
-    ${safe(x.problem || "-")}</p>
-  ` : ""}
-
-  <p><b>Notlar:</b> ${safe(x.notes || "-")}</p>
-
-  <p><b>Durum:</b>
-   <span class="badge">${safe(x.status)}</span>
-  </p>
-
-  ${x.reminder ? `
-   <p><b>Hatırlatma:</b>
-    ${safe(x.reminder)}</p>
-  ` : ""}
-
-  <div class="photo-list"
-   data-photo-record="${type}"
-   data-record-id="${safe(x.id)}"></div>
-
-  <div class="actions">
-   <button class="secondary"
-    data-action="edit"
-    data-type="${type}"
-    data-id="${safe(x.id)}">Düzenle</button>
-
-   <button class="danger"
-    data-action="delete"
-    data-type="${type}"
-    data-id="${safe(x.id)}">Sil</button>
-  </div>
- </div>`;
-}
-
-/* KAYITLI FOTOĞRAFLARI GÖSTER */
-
-async function renderStoredPhotos() {
- const containers = document.querySelectorAll(
-  "[data-photo-record]"
- );
-
- for (const container of containers) {
-  const type = container.dataset.photoRecord;
-  const id = container.dataset.recordId;
-
-  let list = [];
-
-  if (type === "service") {
-   list = db.services;
-  } else if (type === "order") {
-   list = db.orders;
-  } else if (type === "maintenance") {
-   list = db.maintenances;
-  }
-
-  const item = list.find(x => x.id === id);
-
-  if (!item) continue;
-
-  container.innerHTML = "";
-
-  for (const path of item.photos || []) {
-   const wrapper = document.createElement("div");
-   wrapper.className = "photo-box";
-
-   const link = document.createElement("a");
-   link.target = "_blank";
-   link.rel = "noopener noreferrer";
-
-   const img = document.createElement("img");
-   img.alt = "Kayıt fotoğrafı";
-
-   link.appendChild(img);
-   wrapper.appendChild(link);
-   container.appendChild(wrapper);
-
-   try {
-    const url = await getPhotoUrl(path);
-
-    if (!container.isConnected) break;
-
-    img.src = url;
-    link.href = url;
-
-   } catch (error) {
-    img.alt = "Fotoğraf yüklenemedi";
-   }
-  }
- }
-}
-
-/* GEÇMİŞ SERVİSLER */
-
-function renderServices() {
- const q = $("serviceSearch").value
-  .toLocaleLowerCase("tr");
-
- const items = db.services.filter(x =>
-  [
-   x.name,
-   x.phone,
-   x.model,
-   x.serial_number,
-   x.problem,
-   x.notes
-  ].join(" ")
-   .toLocaleLowerCase("tr")
-   .includes(q)
- );
-
- $("serviceList").innerHTML = items.length
-  ? items.map(x => recordHTML(x, "service")).join("")
-  : '<div class="empty">Servis kaydı bulunamadı.</div>';
-
- renderStoredPhotos();
-}
-
-/* SİPARİŞ LİSTESİ */
-
-function renderOrders() {
- const q = $("orderSearch").value
-  .toLocaleLowerCase("tr");
-
- const items = db.orders.filter(x =>
-  [
-   x.name,
-   x.phone,
-   x.model,
-   x.notes
-  ].join(" ")
-   .toLocaleLowerCase("tr")
-   .includes(q)
- );
-
- $("orderList").innerHTML = items.length
-  ? items.map(x => recordHTML(x, "order")).join("")
-  : '<div class="empty">Sipariş bulunamadı.</div>';
-
- renderStoredPhotos();
-}
-
-/* MOTOR BAKIM GEÇMİŞİ */
-
-function renderMaintenances() {
- const container = $("maintenanceHistory");
-
- if (!container) return;
-
- const q = $("maintenanceSearch").value
-  .toLocaleLowerCase("tr");
-
- const items = db.maintenances.filter(x =>
-  [
-   x.name,
-   x.phone,
-   x.model,
-   x.serial_number,
-   x.notes
-  ].join(" ")
-   .toLocaleLowerCase("tr")
-   .includes(q)
- );
-
- container.innerHTML = items.length
-  ? items.map(x => {
-   const parts = Array.isArray(x.parts)
-    ? x.parts
-    : [];
-
-   const partHTML = parts.length
-    ? parts.map(p => `
-      <div class="record">
-       <strong>${safe(p.part_name || "Parça")}</strong>
-       <p><b>Parça Kodu:</b>
-        ${safe(p.part_code || "-")}</p>
-       <p><b>Kullanılan Miktar:</b>
-        ${safe(p.quantity)} adet</p>
-      </div>
-     `).join("")
-    : '<p class="muted">Kullanılan parça kaydı yok.</p>';
-
-   return `
-    <div class="record">
-     <h3>🔧 ${safe(x.name)}</h3>
-
-     <p><b>Bakım Tarihi:</b>
-      ${safe(x.date)}</p>
-
-     <p><b>Telefon:</b>
-      ${safe(x.phone || "-")}</p>
-
-     <p><b>Motor Modeli:</b>
-      ${safe(x.model)}</p>
-
-     <p><b>Seri Numarası:</b>
-      ${safe(x.serial_number)}</p>
-
-     <p><b>Bakım Notları:</b>
-      ${safe(x.notes || "-")}</p>
-
-     <h4>Kullanılan Parçalar</h4>
-     ${partHTML}
-
-     <h4>Bakım Fotoğrafları</h4>
-     <div class="photo-list"
-      data-photo-record="maintenance"
-      data-record-id="${safe(x.id)}"></div>
-
-     <span class="badge green">
-      Bakım Kaydedildi
-     </span>
-    </div>
-   `;
-  }).join("")
-  : '<div class="empty">Motor bakım kaydı bulunamadı.</div>';
-
- renderStoredPhotos();
-}
-
-/* STOK MİKTARI */
-
-function getStock(part) {
- const n = Number(part.stock_quantity ?? 0);
- return Number.isFinite(n) ? n : 0;
-}
-
-/* MİNİMUM STOK */
-
-function getMinimum(part) {
- const n = Number(part.min_stock ?? 3);
- return Number.isFinite(n) ? n : 3;
-}
-
-/* KRİTİK STOK PARÇALARI */
-
-function getCriticalParts() {
- return db.parts.filter(part =>
-  getStock(part) <= getMinimum(part)
- ).sort((a, b) =>
-  getStock(a) - getStock(b)
- );
-}
-
-/* KRİTİK STOK KARTI */
-
-function criticalHTML(part) {
- const stock = getStock(part);
- const minimum = getMinimum(part);
-
- return `
- <div class="record critical-item">
-  <h3>${safe(part.name)}</h3>
-
-  <p><b>Parça Kodu:</b>
-   ${safe(part.part_code || "-")}</p>
-
-  <p><b>Kalan Stok:</b>
-   <strong style="color:var(--red)">
-    ${stock} adet
-   </strong>
-  </p>
-
-  <p><b>Minimum Stok:</b>
-   ${minimum} adet</p>
-
-  <span class="badge red">
-   ${stock === 0
-    ? "⛔ Stok Tükendi"
-    : "⚠️ Kritik Stok"}
-  </span>
- </div>`;
-}
-
-/* KRİTİK STOK LİSTELERİNİ GÜNCELLE */
-
-function renderCriticalStock() {
- const critical = getCriticalParts();
-
- const html = critical.length
-  ? critical.map(criticalHTML).join("")
-  : '<div class="empty">Kritik stokta parça yok.</div>';
-
- $("homeCriticalList").innerHTML = html;
- $("criticalPartsList").innerHTML = html;
-
- $("homeCriticalStock").textContent = critical.length;
- $("criticalStock").textContent = critical.length;
-}
-
-/* MOTOR PARÇALARI LİSTESİ */
-
-function renderParts() {
- const q = $("partSearch").value
-  .toLocaleLowerCase("tr");
-
- const items = db.parts.filter(x =>
-  [x.name, x.part_code]
-   .join(" ")
-   .toLocaleLowerCase("tr")
-   .includes(q)
- );
-
- $("partList").innerHTML = items.length
-  ? items.map(x => {
-   const stock = getStock(x);
-   const min = getMinimum(x);
-   const critical = stock <= min;
-
-   return `
-    <div class="record">
-     <h3>${safe(x.name)}</h3>
-
-     <p><b>Parça Kodu:</b>
-      ${safe(x.part_code || "-")}</p>
-
-     <p><b>Alış Fiyatı:</b>
-      ${formatPrice(x.purchase_price)}</p>
-
-     <p><b>Satış Fiyatı:</b>
-      <span class="price">
-       ${formatPrice(x.price)}
-      </span>
-     </p>
-
-     <p><b>Mevcut Stok:</b>
-      ${stock} adet</p>
-
-     <p><b>Minimum Stok:</b>
-      ${min} adet</p>
-
-     <span class="badge ${critical ? "red" : "green"}">
-      ${stock === 0
-       ? "Stok Tükendi"
-       : critical
-        ? "Kritik Stok"
-        : "Stok Yeterli"}
-     </span>
-
-     <div class="actions">
-      <button class="green"
-       data-action="stock-in"
-       data-id="${safe(x.id)}">
-       + Stok Girişi
-      </button>
-
-      <button class="danger"
-       data-action="stock-out"
-       data-id="${safe(x.id)}">
-       − Stok Çıkışı
-      </button>
-     </div>
-
-     <div class="actions">
-      <button class="secondary"
-       data-action="edit"
-       data-type="part"
-       data-id="${safe(x.id)}">
-       Düzenle
-      </button>
-
-      <button class="danger"
-       data-action="delete"
-       data-type="part"
-       data-id="${safe(x.id)}">
-       Sil
-      </button>
-     </div>
-    </div>`;
-  }).join("")
-  : '<div class="empty">Motor bakım parçası bulunamadı.</div>';
-
- $("totalStock").textContent = db.parts.reduce(
-  (sum, x) => sum + getStock(x),
-  0
- );
-
- $("totalStockValue").textContent = formatPrice(
-  db.parts.reduce(
-   (sum, x) =>
-    sum +
-    getStock(x) * Number(x.purchase_price || 0),
-   0
-  )
- );
-
- renderCriticalStock();
-}
-
-/* STOK HAREKETLERİ */
-
-function renderStockHistory() {
- $("stockHistory").innerHTML = stockMovements.length
-  ? stockMovements.map(x => {
-   const part = db.parts.find(
-    p => p.id === x.part_id
-   );
-
-   const isOut = x.movement_type === "Çıkış";
-
-   return `
-    <div class="record">
-     <h3>${safe(part?.name || "Bilinmeyen Parça")}</h3>
-
-     <p><b>Parça Kodu:</b>
-      ${safe(part?.part_code || "-")}</p>
-
-     <p><b>İşlem:</b>
-      <span class="badge ${isOut ? "red" : "green"}">
-       ${safe(x.movement_type)}
-      </span>
-     </p>
-
-     <p><b>Miktar:</b>
-      ${isOut ? "−" : "+"}${safe(x.quantity)}
-     </p>
-
-     <p><b>Müşteri:</b>
-      ${safe(x.customer_name || "-")}</p>
-
-     <p><b>Tarih:</b>
-      ${safe(
-       x.created_at
-        ? new Date(x.created_at).toLocaleString("tr-TR")
-        : "-"
-      )}
-     </p>
-
-     ${x.notes ? `
-      <p><b>Not:</b> ${safe(x.notes)}</p>
-     ` : ""}
-    </div>`;
-  }).join("")
-  : '<div class="empty">Henüz stok hareketi yok.</div>';
-}
-
-/* KAYIT DÜZENLEME */
-
-function editRecord(type, id) {
- if (type === "part") {
-  const x = db.parts.find(v => v.id === id);
-
-  if (!x) return;
-
-  $("partId").value = x.id;
-  $("partCode").value = x.part_code || "";
-  $("partName").value = x.name || "";
-  $("partPurchasePrice").value = x.purchase_price ?? 0;
-  $("partPrice").value = x.price ?? 0;
-  $("partMinStock").value = x.min_stock ?? 3;
-
-  $("partTitle").textContent =
-   "Motor Bakım Parçasını Düzenle";
-
-  show("parts");
-
-  $("partForm").scrollIntoView({
-   behavior: "smooth"
-  });
-
-  return;
- }
-
- const list = type === "service"
-  ? db.services
-  : db.orders;
-
- const x = list.find(v => v.id === id);
-
- if (!x) return;
-
- const fields = {
-  Id: "id",
-  Date: "date",
-  Name: "name",
-  Phone: "phone",
-  Model: "model",
-  Notes: "notes",
-  Status: "status",
-  Reminder: "reminder"
- };
-
- Object.entries(fields).forEach(([field, key]) => {
-  $(type + field).value = x[key] ?? "";
- });
-
- clearPhotoCache(type);
-
- photoCache[type] = (x.photos || []).map(path => ({
-  kind: "stored",
-  path
- }));
-
- renderPhotoPreview(type);
-
- if (type === "service") {
-  $("serviceProblem").value = x.problem || "";
-  $("serviceSerialNumber").value =
-   x.serial_number || "";
-
-  $("serviceTitle").textContent =
-   "Servis Kaydını Düzenle";
-
-  show("service");
-
- } else {
-  $("orderTitle").textContent =
-   "Sipariş Formunu Düzenle";
-
-  show("order");
- }
-}
-
-/* KAYIT SİLME */
-
-async function deleteRecord(type, id) {
- if (!confirm(
-  "Bu kaydı kalıcı olarak silmek istiyor musun?"
- )) return;
-
- if (busy) return;
-
- busy = true;
-
- try {
-  await removeRecord(TABLES[type], id);
-  await refreshData();
-
-  alert("Kayıt silindi.");
-
- } catch (error) {
-  alert(
-   "Kayıt silinemedi: " +
-   errorText(error)
-  );
-
- } finally {
-  busy = false;
- }
-}
-
-/* BUTON TIKLAMALARI */
-
-document.addEventListener("click", async e => {
- const btn = e.target.closest("[data-action]");
-
- if (!btn) return;
-
- const { action, type, id } = btn.dataset;
-
- if (action === "edit") {
-  editRecord(type, id);
- }
-
- if (action === "delete") {
-  await deleteRecord(type, id);
- }
-
- if (action === "stock-in") {
-  await stockAction(id, "Giriş");
- }
-
- if (action === "stock-out") {
-  await stockAction(id, "Çıkış");
- }
-
-/* SERVİS VE SİPARİŞ KARTLARI */
-
-function recordHTML(x, type) {
- return `
- <div class="record">
-  <h3>${safe(x.name)}</h3>
-  <p><b>Tarih:</b> ${safe(x.date)}</p>
-  <p><b>Telefon:</b> ${safe(x.phone || "-")}</p>
-  <p><b>Model:</b> ${safe(x.model)}</p>
-
-  ${type === "service" ? `
-   <p><b>Seri No:</b>
-    ${safe(x.serial_number || "-")}</p>
-   <p><b>Arıza:</b>
-    ${safe(x.problem || "-")}</p>
-  ` : ""}
-
-  <p><b>Notlar:</b> ${safe(x.notes || "-")}</p>
-
-  <p><b>Durum:</b>
-   <span class="badge">${safe(x.status)}</span>
-  </p>
-
-  ${x.reminder ? `
-   <p><b>Hatırlatma:</b>
-    ${safe(x.reminder)}</p>
-  ` : ""}
-
-  <div class="photo-list"
-   data-photo-record="${type}"
-   data-record-id="${safe(x.id)}"></div>
-
-  <div class="actions">
-   <button class="secondary"
-    data-action="edit"
-    data-type="${type}"
-    data-id="${safe(x.id)}">Düzenle</button>
-
-   <button class="danger"
-    data-action="delete"
-    data-type="${type}"
-    data-id="${safe(x.id)}">Sil</button>
-  </div>
- </div>`;
-}
-
-/* KAYITLI FOTOĞRAFLARI GÖSTER */
-
-async function renderStoredPhotos() {
- const containers = document.querySelectorAll(
-  "[data-photo-record]"
- );
-
- for (const container of containers) {
-  const type = container.dataset.photoRecord;
-  const id = container.dataset.recordId;
-
-  let list = [];
-
-  if (type === "service") {
-   list = db.services;
-  } else if (type === "order") {
-   list = db.orders;
-  } else if (type === "maintenance") {
-   list = db.maintenances;
-  }
-
-  const item = list.find(x => x.id === id);
-
-  if (!item) continue;
-
-  container.innerHTML = "";
-
-  for (const path of item.photos || []) {
-   const wrapper = document.createElement("div");
-   wrapper.className = "photo-box";
-
-   const link = document.createElement("a");
-   link.target = "_blank";
-   link.rel = "noopener noreferrer";
-
-   const img = document.createElement("img");
-   img.alt = "Kayıt fotoğrafı";
-
-   link.appendChild(img);
-   wrapper.appendChild(link);
-   container.appendChild(wrapper);
-
-   try {
-    const url = await getPhotoUrl(path);
-
-    if (!container.isConnected) break;
-
-    img.src = url;
-    link.href = url;
-
-   } catch (error) {
-    img.alt = "Fotoğraf yüklenemedi";
-   }
-  }
- }
-}
-
-/* GEÇMİŞ SERVİSLER */
-
-function renderServices() {
- const q = $("serviceSearch").value
-  .toLocaleLowerCase("tr");
-
- const items = db.services.filter(x =>
-  [
-   x.name,
-   x.phone,
-   x.model,
-   x.serial_number,
-   x.problem,
-   x.notes
-  ].join(" ")
-   .toLocaleLowerCase("tr")
-   .includes(q)
- );
-
- $("serviceList").innerHTML = items.length
-  ? items.map(x => recordHTML(x, "service")).join("")
-  : '<div class="empty">Servis kaydı bulunamadı.</div>';
-
- renderStoredPhotos();
-}
-
-/* SİPARİŞ LİSTESİ */
-
-function renderOrders() {
- const q = $("orderSearch").value
-  .toLocaleLowerCase("tr");
-
- const items = db.orders.filter(x =>
-  [
-   x.name,
-   x.phone,
-   x.model,
-   x.notes
-  ].join(" ")
-   .toLocaleLowerCase("tr")
-   .includes(q)
- );
-
- $("orderList").innerHTML = items.length
-  ? items.map(x => recordHTML(x, "order")).join("")
-  : '<div class="empty">Sipariş bulunamadı.</div>';
-
- renderStoredPhotos();
-}
-
-/* MOTOR BAKIM GEÇMİŞİ */
-
-function renderMaintenances() {
- const container = $("maintenanceHistory");
-
- if (!container) return;
-
- const q = $("maintenanceSearch").value
-  .toLocaleLowerCase("tr");
-
- const items = db.maintenances.filter(x =>
-  [
-   x.name,
-   x.phone,
-   x.model,
-   x.serial_number,
-   x.notes
-  ].join(" ")
-   .toLocaleLowerCase("tr")
-   .includes(q)
- );
-
- container.innerHTML = items.length
-  ? items.map(x => {
-   const parts = Array.isArray(x.parts)
-    ? x.parts
-    : [];
-
-   const partHTML = parts.length
-    ? parts.map(p => `
-      <div class="record">
-       <strong>${safe(p.part_name || "Parça")}</strong>
-       <p><b>Parça Kodu:</b>
-        ${safe(p.part_code || "-")}</p>
-       <p><b>Kullanılan Miktar:</b>
-        ${safe(p.quantity)} adet</p>
-      </div>
-     `).join("")
-    : '<p class="muted">Kullanılan parça kaydı yok.</p>';
-
-   return `
-    <div class="record">
-     <h3>🔧 ${safe(x.name)}</h3>
-
-     <p><b>Bakım Tarihi:</b>
-      ${safe(x.date)}</p>
-
-     <p><b>Telefon:</b>
-      ${safe(x.phone || "-")}</p>
-
-     <p><b>Motor Modeli:</b>
-      ${safe(x.model)}</p>
-
-     <p><b>Seri Numarası:</b>
-      ${safe(x.serial_number)}</p>
-
-     <p><b>Bakım Notları:</b>
-      ${safe(x.notes || "-")}</p>
-
-     <h4>Kullanılan Parçalar</h4>
-     ${partHTML}
-
-     <h4>Bakım Fotoğrafları</h4>
-     <div class="photo-list"
-      data-photo-record="maintenance"
-      data-record-id="${safe(x.id)}"></div>
-
-     <span class="badge green">
-      Bakım Kaydedildi
-     </span>
-    </div>
-   `;
-  }).join("")
-  : '<div class="empty">Motor bakım kaydı bulunamadı.</div>';
-
- renderStoredPhotos();
-}
-
-/* STOK MİKTARI */
-
-function getStock(part) {
- const n = Number(part.stock_quantity ?? 0);
- return Number.isFinite(n) ? n : 0;
-}
-
-/* MİNİMUM STOK */
-
-function getMinimum(part) {
- const n = Number(part.min_stock ?? 3);
- return Number.isFinite(n) ? n : 3;
-}
-
-/* KRİTİK STOK PARÇALARI */
-
-function getCriticalParts() {
- return db.parts.filter(part =>
-  getStock(part) <= getMinimum(part)
- ).sort((a, b) =>
-  getStock(a) - getStock(b)
- );
-}
-
-/* KRİTİK STOK KARTI */
-
-function criticalHTML(part) {
- const stock = getStock(part);
- const minimum = getMinimum(part);
-
- return `
- <div class="record critical-item">
-  <h3>${safe(part.name)}</h3>
-
-  <p><b>Parça Kodu:</b>
-   ${safe(part.part_code || "-")}</p>
-
-  <p><b>Kalan Stok:</b>
-   <strong style="color:var(--red)">
-    ${stock} adet
-   </strong>
-  </p>
-
-  <p><b>Minimum Stok:</b>
-   ${minimum} adet</p>
-
-  <span class="badge red">
-   ${stock === 0
-    ? "⛔ Stok Tükendi"
-    : "⚠️ Kritik Stok"}
-  </span>
- </div>`;
-}
-
-/* KRİTİK STOK LİSTELERİNİ GÜNCELLE */
-
-function renderCriticalStock() {
- const critical = getCriticalParts();
-
- const html = critical.length
-  ? critical.map(criticalHTML).join("")
-  : '<div class="empty">Kritik stokta parça yok.</div>';
-
- $("homeCriticalList").innerHTML = html;
- $("criticalPartsList").innerHTML = html;
-
- $("homeCriticalStock").textContent = critical.length;
- $("criticalStock").textContent = critical.length;
-}
-
-/* MOTOR PARÇALARI LİSTESİ */
-
-function renderParts() {
- const q = $("partSearch").value
-  .toLocaleLowerCase("tr");
-
- const items = db.parts.filter(x =>
-  [x.name, x.part_code]
-   .join(" ")
-   .toLocaleLowerCase("tr")
-   .includes(q)
- );
-
- $("partList").innerHTML = items.length
-  ? items.map(x => {
-   const stock = getStock(x);
-   const min = getMinimum(x);
-   const critical = stock <= min;
-
-   return `
-    <div class="record">
-     <h3>${safe(x.name)}</h3>
-
-     <p><b>Parça Kodu:</b>
-      ${safe(x.part_code || "-")}</p>
-
-     <p><b>Alış Fiyatı:</b>
-      ${formatPrice(x.purchase_price)}</p>
-
-     <p><b>Satış Fiyatı:</b>
-      <span class="price">
-       ${formatPrice(x.price)}
-      </span>
-     </p>
-
-     <p><b>Mevcut Stok:</b>
-      ${stock} adet</p>
-
-     <p><b>Minimum Stok:</b>
-      ${min} adet</p>
-
-     <span class="badge ${critical ? "red" : "green"}">
-      ${stock === 0
-       ? "Stok Tükendi"
-       : critical
-        ? "Kritik Stok"
-        : "Stok Yeterli"}
-     </span>
-
-     <div class="actions">
-      <button class="green"
-       data-action="stock-in"
-       data-id="${safe(x.id)}">
-       + Stok Girişi
-      </button>
-
-      <button class="danger"
-       data-action="stock-out"
-       data-id="${safe(x.id)}">
-       − Stok Çıkışı
-      </button>
-     </div>
-
-     <div class="actions">
-      <button class="secondary"
-       data-action="edit"
-       data-type="part"
-       data-id="${safe(x.id)}">
-       Düzenle
-      </button>
-
-      <button class="danger"
-       data-action="delete"
-       data-type="part"
-       data-id="${safe(x.id)}">
-       Sil
-      </button>
-     </div>
-    </div>`;
-  }).join("")
-  : '<div class="empty">Motor bakım parçası bulunamadı.</div>';
-
- $("totalStock").textContent = db.parts.reduce(
-  (sum, x) => sum + getStock(x),
-  0
- );
-
- $("totalStockValue").textContent = formatPrice(
-  db.parts.reduce(
-   (sum, x) =>
-    sum +
-    getStock(x) * Number(x.purchase_price || 0),
-   0
-  )
- );
-
- renderCriticalStock();
-}
-
-/* STOK HAREKETLERİ */
-
-function renderStockHistory() {
- $("stockHistory").innerHTML = stockMovements.length
-  ? stockMovements.map(x => {
-   const part = db.parts.find(
-    p => p.id === x.part_id
-   );
-
-   const isOut = x.movement_type === "Çıkış";
-
-   return `
-    <div class="record">
-     <h3>${safe(part?.name || "Bilinmeyen Parça")}</h3>
-
-     <p><b>Parça Kodu:</b>
-      ${safe(part?.part_code || "-")}</p>
-
-     <p><b>İşlem:</b>
-      <span class="badge ${isOut ? "red" : "green"}">
-       ${safe(x.movement_type)}
-      </span>
-     </p>
-
-     <p><b>Miktar:</b>
-      ${isOut ? "−" : "+"}${safe(x.quantity)}
-     </p>
-
-     <p><b>Müşteri:</b>
-      ${safe(x.customer_name || "-")}</p>
-
-     <p><b>Tarih:</b>
-      ${safe(
-       x.created_at
-        ? new Date(x.created_at).toLocaleString("tr-TR")
-        : "-"
-      )}
-     </p>
-
-     ${x.notes ? `
-      <p><b>Not:</b> ${safe(x.notes)}</p>
-     ` : ""}
-    </div>`;
-  }).join("")
-  : '<div class="empty">Henüz stok hareketi yok.</div>';
-}
-
-/* KAYIT DÜZENLEME */
-
-function editRecord(type, id) {
- if (type === "part") {
-  const x = db.parts.find(v => v.id === id);
-
-  if (!x) return;
-
-  $("partId").value = x.id;
-  $("partCode").value = x.part_code || "";
-  $("partName").value = x.name || "";
-  $("partPurchasePrice").value = x.purchase_price ?? 0;
-  $("partPrice").value = x.price ?? 0;
-  $("partMinStock").value = x.min_stock ?? 3;
-
-  $("partTitle").textContent =
-   "Motor Bakım Parçasını Düzenle";
-
-  show("parts");
-
-  $("partForm").scrollIntoView({
-   behavior: "smooth"
-  });
-
-  return;
- }
-
- const list = type === "service"
-  ? db.services
-  : db.orders;
-
- const x = list.find(v => v.id === id);
-
- if (!x) return;
-
- const fields = {
-  Id: "id",
-  Date: "date",
-  Name: "name",
-  Phone: "phone",
-  Model: "model",
-  Notes: "notes",
-  Status: "status",
-  Reminder: "reminder"
- };
-
- Object.entries(fields).forEach(([field, key]) => {
-  $(type + field).value = x[key] ?? "";
- });
-
- clearPhotoCache(type);
-
- photoCache[type] = (x.photos || []).map(path => ({
-  kind: "stored",
-  path
- }));
-
- renderPhotoPreview(type);
-
- if (type === "service") {
-  $("serviceProblem").value = x.problem || "";
-  $("serviceSerialNumber").value =
-   x.serial_number || "";
-
-  $("serviceTitle").textContent =
-   "Servis Kaydını Düzenle";
-
-  show("service");
-
- } else {
-  $("orderTitle").textContent =
-   "Sipariş Formunu Düzenle";
-
-  show("order");
- }
-}
-
-/* KAYIT SİLME */
-
-async function deleteRecord(type, id) {
- if (!confirm(
-  "Bu kaydı kalıcı olarak silmek istiyor musun?"
- )) return;
-
- if (busy) return;
-
- busy = true;
-
- try {
-  await removeRecord(TABLES[type], id);
-  await refreshData();
-
-  alert("Kayıt silindi.");
-
- } catch (error) {
-  alert(
-   "Kayıt silinemedi: " +
-   errorText(error)
-  );
-
- } finally {
-  busy = false;
- }
-}
-
-/* BUTON TIKLAMALARI */
-
-document.addEventListener("click", async e => {
- const btn = e.target.closest("[data-action]");
-
- if (!btn) return;
-
- const { action, type, id } = btn.dataset;
-
- if (action === "edit") {
-  editRecord(type, id);
- }
-
- if (action === "delete") {
-  await deleteRecord(type, id);
- }
-
- if (action === "stock-in") {
-  await stockAction(id, "Giriş");
- }
-
- if (action === "stock-out") {
-  await stockAction(id, "Çıkış");
- }
-});
-/* SERVİS VE SİPARİŞ KARTLARI */
-
-function recordHTML(x, type) {
- return `
- <div class="record">
-  <h3>${safe(x.name)}</h3>
-  <p><b>Tarih:</b> ${safe(x.date)}</p>
-  <p><b>Telefon:</b> ${safe(x.phone || "-")}</p>
-  <p><b>Model:</b> ${safe(x.model)}</p>
-
-  ${type === "service" ? `
-   <p><b>Seri No:</b>
-    ${safe(x.serial_number || "-")}</p>
-   <p><b>Arıza:</b>
-    ${safe(x.problem || "-")}</p>
-  ` : ""}
-
-  <p><b>Notlar:</b> ${safe(x.notes || "-")}</p>
-
-  <p><b>Durum:</b>
-   <span class="badge">${safe(x.status)}</span>
-  </p>
-
-  ${x.reminder ? `
-   <p><b>Hatırlatma:</b>
-    ${safe(x.reminder)}</p>
-  ` : ""}
-
-  <div class="photo-list"
-   data-photo-record="${type}"
-   data-record-id="${safe(x.id)}"></div>
-
-  <div class="actions">
-   <button class="secondary"
-    data-action="edit"
-    data-type="${type}"
-    data-id="${safe(x.id)}">Düzenle</button>
-
-   <button class="danger"
-    data-action="delete"
-    data-type="${type}"
-    data-id="${safe(x.id)}">Sil</button>
-  </div>
- </div>`;
-}
-
-/* KAYITLI FOTOĞRAFLARI GÖSTER */
-
-async function renderStoredPhotos() {
- const containers = document.querySelectorAll(
-  "[data-photo-record]"
- );
-
- for (const container of containers) {
-  const type = container.dataset.photoRecord;
-  const id = container.dataset.recordId;
-
-  let list = [];
-
-  if (type === "service") {
-   list = db.services;
-  } else if (type === "order") {
-   list = db.orders;
-  } else if (type === "maintenance") {
-   list = db.maintenances;
-  }
-
-  const item = list.find(x => x.id === id);
-
-  if (!item) continue;
-
-  container.innerHTML = "";
-
-  for (const path of item.photos || []) {
-   const wrapper = document.createElement("div");
-   wrapper.className = "photo-box";
-
-   const link = document.createElement("a");
-   link.target = "_blank";
-   link.rel = "noopener noreferrer";
-
-   const img = document.createElement("img");
-   img.alt = "Kayıt fotoğrafı";
-
-   link.appendChild(img);
-   wrapper.appendChild(link);
-   container.appendChild(wrapper);
-
-   try {
-    const url = await getPhotoUrl(path);
-
-    if (!container.isConnected) break;
-
-    img.src = url;
-    link.href = url;
-
-   } catch (error) {
-    img.alt = "Fotoğraf yüklenemedi";
-   }
-  }
- }
-}
-
-/* GEÇMİŞ SERVİSLER */
-
-function renderServices() {
- const q = $("serviceSearch").value
-  .toLocaleLowerCase("tr");
-
- const items = db.services.filter(x =>
-  [
-   x.name,
-   x.phone,
-   x.model,
-   x.serial_number,
-   x.problem,
-   x.notes
-  ].join(" ")
-   .toLocaleLowerCase("tr")
-   .includes(q)
- );
-
- $("serviceList").innerHTML = items.length
-  ? items.map(x => recordHTML(x, "service")).join("")
-  : '<div class="empty">Servis kaydı bulunamadı.</div>';
-
- renderStoredPhotos();
-}
-
-/* SİPARİŞ LİSTESİ */
-
-function renderOrders() {
- const q = $("orderSearch").value
-  .toLocaleLowerCase("tr");
-
- const items = db.orders.filter(x =>
-  [
-   x.name,
-   x.phone,
-   x.model,
-   x.notes
-  ].join(" ")
-   .toLocaleLowerCase("tr")
-   .includes(q)
- );
-
- $("orderList").innerHTML = items.length
-  ? items.map(x => recordHTML(x, "order")).join("")
-  : '<div class="empty">Sipariş bulunamadı.</div>';
-
- renderStoredPhotos();
-}
-
-/* MOTOR BAKIM GEÇMİŞİ */
-
-function renderMaintenances() {
- const container = $("maintenanceHistory");
-
- if (!container) return;
-
- const q = $("maintenanceSearch").value
-  .toLocaleLowerCase("tr");
-
- const items = db.maintenances.filter(x =>
-  [
-   x.name,
-   x.phone,
-   x.model,
-   x.serial_number,
-   x.notes
-  ].join(" ")
-   .toLocaleLowerCase("tr")
-   .includes(q)
- );
-
- container.innerHTML = items.length
-  ? items.map(x => {
-   const parts = Array.isArray(x.parts)
-    ? x.parts
-    : [];
-
-   const partHTML = parts.length
-    ? parts.map(p => `
-      <div class="record">
-       <strong>${safe(p.part_name || "Parça")}</strong>
-       <p><b>Parça Kodu:</b>
-        ${safe(p.part_code || "-")}</p>
-       <p><b>Kullanılan Miktar:</b>
-        ${safe(p.quantity)} adet</p>
-      </div>
-     `).join("")
-    : '<p class="muted">Kullanılan parça kaydı yok.</p>';
-
-   return `
-    <div class="record">
-     <h3>🔧 ${safe(x.name)}</h3>
-
-     <p><b>Bakım Tarihi:</b>
-      ${safe(x.date)}</p>
-
-     <p><b>Telefon:</b>
-      ${safe(x.phone || "-")}</p>
-
-     <p><b>Motor Modeli:</b>
-      ${safe(x.model)}</p>
-
-     <p><b>Seri Numarası:</b>
-      ${safe(x.serial_number)}</p>
-
-     <p><b>Bakım Notları:</b>
-      ${safe(x.notes || "-")}</p>
-
-     <h4>Kullanılan Parçalar</h4>
-     ${partHTML}
-
-     <h4>Bakım Fotoğrafları</h4>
-     <div class="photo-list"
-      data-photo-record="maintenance"
-      data-record-id="${safe(x.id)}"></div>
-
-     <span class="badge green">
-      Bakım Kaydedildi
-     </span>
-    </div>
-   `;
-  }).join("")
-  : '<div class="empty">Motor bakım kaydı bulunamadı.</div>';
-
- renderStoredPhotos();
-}
-
-/* STOK MİKTARI */
-
-function getStock(part) {
- const n = Number(part.stock_quantity ?? 0);
- return Number.isFinite(n) ? n : 0;
-}
-
-/* MİNİMUM STOK */
-
-function getMinimum(part) {
- const n = Number(part.min_stock ?? 3);
- return Number.isFinite(n) ? n : 3;
-}
-
-/* KRİTİK STOK PARÇALARI */
-
-function getCriticalParts() {
- return db.parts.filter(part =>
-  getStock(part) <= getMinimum(part)
- ).sort((a, b) =>
-  getStock(a) - getStock(b)
- );
-}
-
-/* KRİTİK STOK KARTI */
-
-function criticalHTML(part) {
- const stock = getStock(part);
- const minimum = getMinimum(part);
-
- return `
- <div class="record critical-item">
-  <h3>${safe(part.name)}</h3>
-
-  <p><b>Parça Kodu:</b>
-   ${safe(part.part_code || "-")}</p>
-
-  <p><b>Kalan Stok:</b>
-   <strong style="color:var(--red)">
-    ${stock} adet
-   </strong>
-  </p>
-
-  <p><b>Minimum Stok:</b>
-   ${minimum} adet</p>
-
-  <span class="badge red">
-   ${stock === 0
-    ? "⛔ Stok Tükendi"
-    : "⚠️ Kritik Stok"}
-  </span>
- </div>`;
-}
-
-/* KRİTİK STOK LİSTELERİNİ GÜNCELLE */
-
-function renderCriticalStock() {
- const critical = getCriticalParts();
-
- const html = critical.length
-  ? critical.map(criticalHTML).join("")
-  : '<div class="empty">Kritik stokta parça yok.</div>';
-
- $("homeCriticalList").innerHTML = html;
- $("criticalPartsList").innerHTML = html;
-
- $("homeCriticalStock").textContent = critical.length;
- $("criticalStock").textContent = critical.length;
-}
-
-/* MOTOR PARÇALARI LİSTESİ */
-
-function renderParts() {
- const q = $("partSearch").value
-  .toLocaleLowerCase("tr");
-
- const items = db.parts.filter(x =>
-  [x.name, x.part_code]
-   .join(" ")
-   .toLocaleLowerCase("tr")
-   .includes(q)
- );
-
- $("partList").innerHTML = items.length
-  ? items.map(x => {
-   const stock = getStock(x);
-   const min = getMinimum(x);
-   const critical = stock <= min;
-
-   return `
-    <div class="record">
-     <h3>${safe(x.name)}</h3>
-
-     <p><b>Parça Kodu:</b>
-      ${safe(x.part_code || "-")}</p>
-
-     <p><b>Alış Fiyatı:</b>
-      ${formatPrice(x.purchase_price)}</p>
-
-     <p><b>Satış Fiyatı:</b>
-      <span class="price">
-       ${formatPrice(x.price)}
-      </span>
-     </p>
-
-     <p><b>Mevcut Stok:</b>
-      ${stock} adet</p>
-
-     <p><b>Minimum Stok:</b>
-      ${min} adet</p>
-
-     <span class="badge ${critical ? "red" : "green"}">
-      ${stock === 0
-       ? "Stok Tükendi"
-       : critical
-        ? "Kritik Stok"
-        : "Stok Yeterli"}
-     </span>
-
-     <div class="actions">
-      <button class="green"
-       data-action="stock-in"
-       data-id="${safe(x.id)}">
-       + Stok Girişi
-      </button>
-
-      <button class="danger"
-       data-action="stock-out"
-       data-id="${safe(x.id)}">
-       − Stok Çıkışı
-      </button>
-     </div>
-
-     <div class="actions">
-      <button class="secondary"
-       data-action="edit"
-       data-type="part"
-       data-id="${safe(x.id)}">
-       Düzenle
-      </button>
-
-      <button class="danger"
-       data-action="delete"
-       data-type="part"
-       data-id="${safe(x.id)}">
-       Sil
-      </button>
-     </div>
-    </div>`;
-  }).join("")
-  : '<div class="empty">Motor bakım parçası bulunamadı.</div>';
-
- $("totalStock").textContent = db.parts.reduce(
-  (sum, x) => sum + getStock(x),
-  0
- );
-
- $("totalStockValue").textContent = formatPrice(
-  db.parts.reduce(
-   (sum, x) =>
-    sum +
-    getStock(x) * Number(x.purchase_price || 0),
-   0
-  )
- );
-
- renderCriticalStock();
-}
-
-/* STOK HAREKETLERİ */
-
-function renderStockHistory() {
- $("stockHistory").innerHTML = stockMovements.length
-  ? stockMovements.map(x => {
-   const part = db.parts.find(
-    p => p.id === x.part_id
-   );
-
-   const isOut = x.movement_type === "Çıkış";
-
-   return `
-    <div class="record">
-     <h3>${safe(part?.name || "Bilinmeyen Parça")}</h3>
-
-     <p><b>Parça Kodu:</b>
-      ${safe(part?.part_code || "-")}</p>
-
-     <p><b>İşlem:</b>
-      <span class="badge ${isOut ? "red" : "green"}">
-       ${safe(x.movement_type)}
-      </span>
-     </p>
-
-     <p><b>Miktar:</b>
-      ${isOut ? "−" : "+"}${safe(x.quantity)}
-     </p>
-
-     <p><b>Müşteri:</b>
-      ${safe(x.customer_name || "-")}</p>
-
-     <p><b>Tarih:</b>
-      ${safe(
-       x.created_at
-        ? new Date(x.created_at).toLocaleString("tr-TR")
-        : "-"
-      )}
-     </p>
-
-     ${x.notes ? `
-      <p><b>Not:</b> ${safe(x.notes)}</p>
-     ` : ""}
-    </div>`;
-  }).join("")
-  : '<div class="empty">Henüz stok hareketi yok.</div>';
-}
-
-/* KAYIT DÜZENLEME */
-
-function editRecord(type, id) {
- if (type === "part") {
-  const x = db.parts.find(v => v.id === id);
-
-  if (!x) return;
-
-  $("partId").value = x.id;
-  $("partCode").value = x.part_code || "";
-  $("partName").value = x.name || "";
-  $("partPurchasePrice").value = x.purchase_price ?? 0;
-  $("partPrice").value = x.price ?? 0;
-  $("partMinStock").value = x.min_stock ?? 3;
-
-  $("partTitle").textContent =
-   "Motor Bakım Parçasını Düzenle";
-
-  show("parts");
-
-  $("partForm").scrollIntoView({
-   behavior: "smooth"
-  });
-
-  return;
- }
-
- const list = type === "service"
-  ? db.services
-  : db.orders;
-
- const x = list.find(v => v.id === id);
-
- if (!x) return;
-
- const fields = {
-  Id: "id",
-  Date: "date",
-  Name: "name",
-  Phone: "phone",
-  Model: "model",
-  Notes: "notes",
-  Status: "status",
-  Reminder: "reminder"
- };
-
- Object.entries(fields).forEach(([field, key]) => {
-  $(type + field).value = x[key] ?? "";
- });
-
- clearPhotoCache(type);
-
- photoCache[type] = (x.photos || []).map(path => ({
-  kind: "stored",
-  path
- }));
-
- renderPhotoPreview(type);
-
- if (type === "service") {
-  $("serviceProblem").value = x.problem || "";
-  $("serviceSerialNumber").value =
-   x.serial_number || "";
-
-  $("serviceTitle").textContent =
-   "Servis Kaydını Düzenle";
-
-  show("service");
-
- } else {
-  $("orderTitle").textContent =
-   "Sipariş Formunu Düzenle";
-
-  show("order");
- }
-}
-
-/* KAYIT SİLME */
-
-async function deleteRecord(type, id) {
- if (!confirm(
-  "Bu kaydı kalıcı olarak silmek istiyor musun?"
- )) return;
-
- if (busy) return;
-
- busy = true;
-
- try {
-  await removeRecord(TABLES[type], id);
-  await refreshData();
-
-  alert("Kayıt silindi.");
-
- } catch (error) {
-  alert(
-   "Kayıt silinemedi: " +
-   errorText(error)
-  );
-
- } finally {
-  busy = false;
- }
-}
-
-/* BUTON TIKLAMALARI */
-
-document.addEventListener("click", async e => {
- const btn = e.target.closest("[data-action]");
-
- if (!btn) return;
-
- const { action, type, id } = btn.dataset;
-
- if (action === "edit") {
-  editRecord(type, id);
- }
-
- if (action === "delete") {
-  await deleteRecord(type, id);
- }
-
- if (action === "stock-in") {
-  await stockAction(id, "Giriş");
- }
-
- if (action === "stock-out") {
-  await stockAction(id, "Çıkış");
- }
-});
-/* HATIRLATMALAR */
+ /* HATIRLATMALAR */
 
 function getReminders() {
  const reminders = [];
